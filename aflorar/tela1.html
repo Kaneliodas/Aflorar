@@ -49,10 +49,10 @@
 
     <div class="cards">
 
-      <div class="card pink" onclick="abrirHumor()">
-        <h3>Como está se sentindo hoje?</h3>
-        <span>+</span>
-      </div>
+        <button class="card pink" onclick="abrirModal()">
+            <h3>Como você está hoje?</h3>
+            </button>
+
 
       <div class="card orange">
         <h3>Humor atual</h3>
@@ -136,37 +136,43 @@
   </div>
 
 </section>
+<!-- Overlay + Modal -->
+<div id="overlay" class="overlay hidden">
 
-  <!-- Tela de emoções -->
-  <section id="emocao" class="hidden">
+  <div class="modal">
 
-    <h2>Como você está se sentindo hoje?</h2>
-    <p>Escolha a emoção que melhor descreve seu estado de espírito atual.</p>
+    <!-- Botão fechar -->
+    <span class="fechar" onclick="fecharModal()">✖</span>
 
-    <div class="grid-emocoes">
+    <!-- SUA TELA DE EMOÇÃO -->
+    <section id="emocao">
 
-      <div onclick="selecionar('😊')">😊<span>Feliz</span></div>
-      <div onclick="selecionar('😁')">😁<span>Radiante</span></div>
-      <div onclick="selecionar('😐')">😐<span>Neutro</span></div>
-      <div onclick="selecionar('😠')">😠<span>Irritado</span></div>
+      <h2>Como você está se sentindo hoje?</h2>
+      <p>Escolha a emoção que melhor descreve seu estado de espírito atual.</p>
 
-      <div onclick="selecionar('😢')">😢<span>Triste</span></div>
-      <div onclick="selecionar('😰')">😰<span>Ansioso</span></div>
-      <div onclick="selecionar('😵')">😵<span>Estressado</span></div>
-      <div onclick="selecionar('😞')">😞<span>Depressivo</span></div>
+      <div class="grid-emocoes">
 
-      <div onclick="selecionar('😟')">😟<span>Inseguro</span></div>
-      <div onclick="selecionar('😴')">😴<span>Cansado</span></div>
-      <div onclick="selecionar('😶')">😶<span>Desmotivado</span></div>
-      <div onclick="selecionar('😧')">😧<span>Preocupado</span></div>
+        <div onclick="selecionar('😊')">😊<span>Feliz</span></div>
+        <div onclick="selecionar('😁')">😁<span>Radiante</span></div>
+        <div onclick="selecionar('😐')">😐<span>Neutro</span></div>
+        <div onclick="selecionar('😠')">😠<span>Irritado</span></div>
 
-    </div>
+        <div onclick="selecionar('😢')">😢<span>Triste</span></div>
+        <div onclick="selecionar('😰')">😰<span>Ansioso</span></div>
+        <div onclick="selecionar('😵')">😵<span>Estressado</span></div>
+        <div onclick="selecionar('😞')">😞<span>Depressivo</span></div>
 
-    <button onclick="voltar()">Voltar</button>
+        <div onclick="selecionar('😟')">😟<span>Inseguro</span></div>
+        <div onclick="selecionar('😴')">😴<span>Cansado</span></div>
+        <div onclick="selecionar('😶')">😶<span>Desmotivado</span></div>
+        <div onclick="selecionar('😧')">😧<span>Preocupado</span></div>
 
-  </section>
+      </div>
 
-</main>
+    </section>
+
+  </div>
+</div>
 
 <script>
     const diasContainer = document.getElementById("dias");
@@ -196,18 +202,25 @@ function gerarSemana() {
     `;
   }
 }
+const overlay = document.getElementById("overlay");
 
-// Abrir tela emoção
-function abrirHumor() {
-  document.getElementById("home").classList.add("hidden");
-  document.getElementById("emocao").classList.remove("hidden");
+function abrirModal() {
+  overlay.classList.remove("hidden");
 }
 
-// Voltar
+function fecharModal() {
+  overlay.classList.add("hidden");
+}
+
 function voltar() {
-  document.getElementById("home").classList.remove("hidden");
-  document.getElementById("emocao").classList.add("hidden");
+  fecharModal();
 }
+
+overlay.addEventListener("click", (e) => {
+  if (e.target === overlay) {
+    fecharModal();
+  }
+});
 
 // Selecionar emoção
 function selecionar(emoji) {
