@@ -1,0 +1,129 @@
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* BODY */
+body {
+  background: #f5f3f1;
+  color: #2f3a2f;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* NAVBAR */
+.navbar {
+  background: #e5985a;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 30px;
+  color: white;
+}
+
+.logo {
+  font-weight: bold;
+}
+
+.menu a {
+  margin: 0 10px;
+  text-decoration: none;
+  color: white;
+  opacity: 0.8;
+  transition: 0.3s;
+}
+
+.menu a:hover,
+.menu .active {
+  opacity: 1;
+  border: 2px solid white;
+  padding: 5px 10px;
+  border-radius: 10px;
+}
+
+/* CONTAINER */
+.container {
+  width: 95%;
+  max-width: 1200px;
+  margin: 30px auto;
+  flex: 1;
+}
+
+/* HEADER */
+.header-estufa {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.header-estufa h1 {
+  font-size: 24px;
+}
+
+.sub {
+  font-size: 14px;
+  color: #777;
+  margin-top: 5px;
+}
+
+/* BOTÃO */
+.btn-add {
+  background: #e57373;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 12px;
+  color: white;
+  cursor: pointer;
+  transition: 0.2s;
+  font-weight: 500;
+}
+
+.btn-add:hover {
+  transform: scale(1.05);
+}
+
+/* BOX PRINCIPAL */
+.estufa-box {
+  background: #ffffff;
+  border-radius: 15px;
+  padding: 40px;
+  border: 1px solid #e0ddd8;
+  min-height: 350px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* EMPTY STATE */
+.empty-state {
+  text-align: center;
+}
+
+.empty-state .icon {
+  font-size: 45px;
+  margin-bottom: 10px;
+  color: #7a8450;
+}
+
+.empty-state h3 {
+  margin-bottom: 5px;
+  font-weight: 600;
+}
+
+.empty-state p {
+  color: #888;
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 15px;
+  font-size: 12px;
+  color: #777;
+}

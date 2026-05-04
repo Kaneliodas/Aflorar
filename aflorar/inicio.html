@@ -7,103 +7,233 @@
 </head>
 <body>
 
-  <header>
-    <div class="logo">Aflorar</div>
-    <nav>
-      <a href="#">Sobre</a>
-      <a href="#">Contato</a>
-    </nav>
-  </header>
+<header class="navbar">
+  <div class="logo">Aflorar</div>
 
-  <main>
-    <section class="hero">
-      <h1>Bem vindo(a)<br>ao <span>Aflorar!</span></h1>
-      <p>Cultive seu interior, colha o seu melhor!</p>
-      <a href="login.html">
-      <button>Login</button>
-      </a>
-    </section>
-  </main>
+  <nav class="menu">
+    <a href="inicio.html" class=active>🏠 Início</a>
+    <a href="chat.html" >💼 Flora</a>
+    <a href="estufa.html">⛺ Minha Estufa</a>
+    <a href="#">🌿 Jardim</a>
+  </nav>
 
-  <!-- Blobs -->
-  <div class="blob blob1"></div>
-  <div class="blob blob2"></div>
-  <div class="blob blob3"></div>
+  <div class="profile">👤</div>
+</header>
 
-  <!-- SOBRE -->
-<section class="sobre" id="sobre">
-  <h2>Sobre Nós</h2>
-  <p>
-    Aflorar é um espaço dedicado ao bem-estar e ao desenvolvimento pessoal.
-    Nossa missão é oferecer um ambiente seguro e acolhedor onde você possa florescer.
-  </p>
-</section>
+<main>
 
-<!-- CONTATO -->
-<section class="contato" id="contato">
-  <h2>Contato</h2>
-  <p class="subtitulo">Tem alguma dúvida? Envie-nos uma mensagem.</p>
+  <!-- Tela principal -->
+  <section id="home">
 
-  <div class="contato-container">
-    
-    <!-- Info -->
-    <div class="contato-info">
-      <div class="info-item">
-        <div class="icon">✉</div>
-        <div>
-          <h3>E-mail</h3>
-          <p>Tem alguma dúvida?</p>
-          <span>aflorarapp2025@gmail.com</span>
-        </div>
-      </div>
-
-      <div class="info-item">
-        <div class="icon">📞</div>
-        <div>
-          <h3>Telefone</h3>
-          <p>Você pode ligar a qualquer hora.</p>
-          <span>81 988422009</span>
-        </div>
-      </div>
+    <div class="welcome">
+      <h2>Bem-vindo(a)!</h2>
+      <p>Vamos cultivar seu bem-estar hoje?</p>
     </div>
 
-    <!-- Form -->
-    <form class="contato-form">
-      <label>Nome</label>
-      <input type="text" placeholder="Seu nome">
+    <div class="cards">
 
-      <label>E-mail</label>
-      <input type="email" placeholder="seuemail@exemplo.com">
+        <button class="card pink" onclick="abrirModal()">
+            <h3>Como você está hoje?</h3>
+            </button>
 
-      <label>Mensagem</label>
-      <textarea placeholder="Escreva sua mensagem aqui..."></textarea>
 
-      <button type="submit">Enviar Mensagem</button>
-    </form>
+      <div class="card orange">
+        <h3>Humor atual</h3>
+      </div>
+
+      <div class="card green">Em breve</div>
+      <div class="card green large">Em breve</div>
+      <div class="card lightpink">Em breve</div>
+
+    </div>
+
+    <!-- Barômetro -->
+    <div class="barometro">
+      <h3>Barômetro Emocional da Semana</h3>
+      <div class="dias" id="dias"></div>
+    </div>
+
+  </section>
+
+  <!-- NOVA SEÇÃO -->
+<section class="segunda-secao">
+
+  <div class="top-cards">
+
+    <!-- Card ajuda -->
+    <div class="card pink ajuda-card" onclick="toggleAjuda()">
+      <h2>Como posso te ajudar hoje?</h2>
+      <span class="heart">❤️</span>
+    </div>
+
+    <!-- Frase -->
+    <div class="card green frase">
+      <h2>A persistência realiza o impossível.</h2>
+    </div>
 
   </div>
+
+  <!-- PAINEL DE AJUDA -->
+  <div id="painel-ajuda" class="painel hidden">
+
+    <h3>Precisa de Ajuda?</h3>
+    <p>Escolha uma opção abaixo para começar.</p>
+
+    <div class="opcao">
+      😊 Registrar meu sentimento
+    </div>
+
+    <div class="opcao">
+      💡 Palavra de ânimo
+    </div>
+
+    <div class="opcao">
+      💬 Conversar com o chat
+    </div>
+
+    <div class="opcao">
+      ❓ O que estou sentindo?
+    </div>
+
+  </div>
+
+  <!-- ASSINATURA -->
+  <div class="assinatura">
+
+    <div class="coroa">👑</div>
+
+    <h2>Plano por Assinatura</h2>
+    <p class="sub">Desbloqueie todo o potencial do Aflorar.</p>
+
+    <ul>
+      <li>✔ Experiência livre de anúncios.</li>
+      <li>✔ Mais áreas para explorar no seu Jardim.</li>
+      <li>✔ Espaço ilimitado na sua Estufa.</li>
+      <li>✔ Perguntas diárias ilimitadas para a IA personalizada.</li>
+    </ul>
+
+    <h1>R$ 6,90<span>/mês</span></h1>
+
+    <button>Assine Agora</button>
+
+  </div>
+
 </section>
+<!-- Overlay + Modal -->
+<div id="overlay" class="overlay hidden">
 
-  <script>
-    const blobs = document.querySelectorAll('.blob');
+  <div class="modal">
 
-blobs.forEach((blob, index) => {
-  let x = 0;
-  let y = 0;
+    <!-- Botão fechar -->
+    <span class="fechar" onclick="fecharModal()">✖</span>
 
-  setInterval(() => {
-    x += (Math.random() - 0.5) * 20;
-    y += (Math.random() - 0.5) * 20;
+    <!-- SUA TELA DE EMOÇÃO -->
+    <section id="emocao">
 
-    blob.style.transform = `translate(${x}px, ${y}px)`;
-  }, 2000 + index * 500);
+      <h2>Como você está se sentindo hoje?</h2>
+      <p>Escolha a emoção que melhor descreve seu estado de espírito atual.</p>
+
+      <div class="grid-emocoes">
+
+        <div onclick="selecionar('😊')">😊<span>Feliz</span></div>
+        <div onclick="selecionar('😁')">😁<span>Radiante</span></div>
+        <div onclick="selecionar('😐')">😐<span>Neutro</span></div>
+        <div onclick="selecionar('😠')">😠<span>Irritado</span></div>
+
+        <div onclick="selecionar('😢')">😢<span>Triste</span></div>
+        <div onclick="selecionar('😰')">😰<span>Ansioso</span></div>
+        <div onclick="selecionar('😵')">😵<span>Estressado</span></div>
+        <div onclick="selecionar('😞')">😞<span>Depressivo</span></div>
+
+        <div onclick="selecionar('😟')">😟<span>Inseguro</span></div>
+        <div onclick="selecionar('😴')">😴<span>Cansado</span></div>
+        <div onclick="selecionar('😶')">😶<span>Desmotivado</span></div>
+        <div onclick="selecionar('😧')">😧<span>Preocupado</span></div>
+
+      </div>
+
+    </section>
+
+  </div>
+</div>
+
+<script>
+    const diasContainer = document.getElementById("dias");
+
+// Criar semana
+function gerarSemana() {
+  diasContainer.innerHTML = "";
+
+  const hoje = new Date();
+
+  for (let i = 0; i < 7; i++) {
+    let dia = new Date();
+    dia.setDate(hoje.getDate() - 6 + i);
+
+    let data = dia.toLocaleDateString("pt-BR", {
+      day: '2-digit',
+      month: '2-digit'
+    });
+
+    let emojiSalvo = localStorage.getItem(data) || "🙂";
+
+    diasContainer.innerHTML += `
+      <div class="dia">
+        <div>${data}</div>
+        <div class="emoji">${emojiSalvo}</div>
+      </div>
+    `;
+  }
+}
+const overlay = document.getElementById("overlay");
+
+function abrirModal() {
+  overlay.classList.remove("hidden");
+}
+
+function fecharModal() {
+  overlay.classList.add("hidden");
+}
+
+function voltar() {
+  fecharModal();
+}
+
+overlay.addEventListener("click", (e) => {
+  if (e.target === overlay) {
+    fecharModal();
+  }
 });
 
-document.querySelector('.contato-form').addEventListener('submit', function(e) {
-  e.preventDefault();
+// Selecionar emoção
+function selecionar(emoji) {
+  const hoje = new Date().toLocaleDateString("pt-BR", {
+    day: '2-digit',
+    month: '2-digit'
+  });
 
-  alert('Mensagem enviada com sucesso! 🌸');
+  localStorage.setItem(hoje, emoji);
+
+  voltar();
+  gerarSemana();
+}
+
+// Inicializar
+gerarSemana();
+
+const links = document.querySelectorAll(".menu a");
+
+links.forEach(link => {
+  link.addEventListener("click", () => {
+    links.forEach(l => l.classList.remove("active"));
+    link.classList.add("active");
+  });
 });
-  </script>
+
+function toggleAjuda() {
+  const painel = document.getElementById("painel-ajuda");
+  painel.classList.toggle("hidden");
+}
+</script>
 </body>
 </html>
