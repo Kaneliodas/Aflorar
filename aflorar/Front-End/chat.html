@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Flora - Chat</title>
+  <link rel="stylesheet" href="chat.css">
+  <link rel="stylesheet" href="global.css">
+</head>
+<body>
+
+<header class="navbar">
+  <div class="logo">Aflorar</div>
+
+  <nav class="menu">
+    <a href="inicio.html">🏠 Início</a>
+    <a href="chat.html" class="active">💼 Flora</a>
+    <a href="estufa.html">⛺ Minha Estufa</a>
+    <a href="#">🌿 Jardim</a>
+  </nav>
+
+  <div class="profile">👤</div>
+</header>
+
+<main class="chat-container">
+
+  <h2>Converse com a Flora</h2>
+
+  <!-- Área de mensagens -->
+  <div class="chat-box" id="chatBox">
+
+    <div class="message bot">
+      <span class="avatar">🤖</span>
+      <p>Olá! Sou a Flora, sua assistente virtual. Como posso te ajudar hoje?</p>
+    </div>
+
+  </div>
+
+  <!-- Botões rápidos -->
+  <div class="quick-actions">
+    <button>An­siedade</button>
+    <button>Depressão</button>
+    <button class="danger">Pânico</button>
+    <button class="orange">Burnout</button>
+  </div>
+
+  <!-- Input -->
+  <div class="chat-input">
+    <input type="text" id="userInput" placeholder="Digite sua mensagem...">
+    <button id="sendBtn">➤</button>
+  </div>
+
+</main>
+
+<footer>
+  © 2024 Aflorar. Todos os direitos reservados.
+</footer>
+
+<script>
+const input = document.getElementById("userInput");
+const chatBox = document.getElementById("chatBox");
+const sendBtn = document.getElementById("sendBtn");
+
+function enviarMensagem() {
+  const texto = input.value.trim();
+
+  if (texto === "") return;
+
+  // Mensagem do usuário
+  const userMsg = document.createElement("div");
+  userMsg.classList.add("message", "user");
+  userMsg.innerHTML = `<p>${texto}</p>`;
+  chatBox.appendChild(userMsg);
+
+  input.value = "";
+
+  // Resposta fake da Flora
+  setTimeout(() => {
+    const botMsg = document.createElement("div");
+    botMsg.classList.add("message", "bot");
+    botMsg.innerHTML = `<span class="avatar">🤖</span><p>Estou aqui para te ajudar. Quer me contar mais?</p>`;
+    chatBox.appendChild(botMsg);
+
+    chatBox.scrollTop = chatBox.scrollHeight;
+  }, 800);
+}
+
+// Clique no botão
+sendBtn.addEventListener("click", enviarMensagem);
+
+// Enter para enviar
+input.addEventListener("keypress", (e) => {
+  if (e.key === "Enter") {
+    enviarMensagem();
+  }
+});
+</script>
+
+</body>
+</html>

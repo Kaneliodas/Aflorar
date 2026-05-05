@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Login - Alforar</title>
+  <link rel="stylesheet" href="login.css">
+  <link rel="stylesheet" href="global.css">
+</head>
+<body>
+
+  <div class="background">
+    <div class="blob blob1"></div>
+    <div class="blob blob2"></div>
+    <div class="blob blob3"></div>
+  </div>
+
+  <header>
+    <h1 class="logo">Alforar</h1>
+    <nav>
+      <a href="#">Sobre</a>
+      <a href="#">Contato</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="login-card">
+      <h2>Bem-vindo(a) de volta</h2>
+
+      <form>
+        <label>E-mail</label>
+        <div class="input-group">
+          <input type="email" placeholder="exemplo@email.com">
+        </div>
+
+        <label>Senha</label>
+        <div class="input-group">
+          <input type="password" id="password" placeholder="Sua senha">
+          <button type="button" id="togglePassword"></button>
+        </div>
+
+        <a href="#" class="forgot">Esqueceu a senha?</a>
+
+       <a href="inicio.html" class="btn-primary">Entrar</a>
+        
+        <div class="divider">ou</div>
+
+        <button class="btn-google">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/google/google-original.svg"/>
+          Entrar com o Google
+        </button>
+
+        <p class="register">
+          Ainda não tem uma conta? <a href="#">Registre-se</a>
+        </p>
+      </form>
+    </div>
+  </main>
+
+  <footer>
+    © 2024 Alforar. Todos os direitos reservados.
+  </footer>
+
+  <script>
+    const togglePassword = document.getElementById("togglePassword");
+const password = document.getElementById("password");
+
+togglePassword.addEventListener("click", () => {
+  const type = password.type === "password" ? "text" : "password";
+  password.type = type;
+});
+  </script>
+</body>
+</html>
