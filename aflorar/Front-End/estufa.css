@@ -10,7 +10,7 @@ body {
 /* CONTAINER */
 .container {
   width: 95%;
-  max-width: 1200px;
+  max-width: 2500px;
   margin: 30px auto;
   flex: 1;
 }
@@ -53,9 +53,12 @@ body {
 .estufa-box {
   background: #ffffff;
   border-radius: 15px;
-  padding: 40px;
+  padding: 50px;
   border: 1px solid #e0ddd8;
-  min-height: 350px;
+  min-height: 325px;
+  max-width: 2800px;
+  margin: 10px auto;
+  width: 100%;
 
   display: flex;
   justify-content: center;
