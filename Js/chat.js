@@ -24,7 +24,7 @@ async function enviarMensagem() {
   chatBox.appendChild(botLoading);
 
   try {
-    const response = await fetch("http://localhost:3000/api/flora", {
+    const response = await fetch("https://aflorar-production.up.railway.app/api/flora", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ mensagem: texto }),
