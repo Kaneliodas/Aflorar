@@ -4,23 +4,28 @@ import dotenv from "dotenv";
 import fetch from "node-fetch";
 import path from "path";
 import { fileURLToPath } from "url";
+import { createClient } from "@supabase/supabase-js"; // ← import só uma vez no topo
 
 dotenv.config();
+
 const app = express();
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-// ✅ Serve os arquivos do frontend
+const supabase = createClient(
+  process.env.SUPABASE_URL,
+  process.env.SUPABASE_KEY,
+);
+
+// Serve os arquivos do frontend
 app.use(express.static(path.join(__dirname, "../FrontEnd")));
 app.use("/Css", express.static(path.join(__dirname, "../Css")));
 app.use("/Js", express.static(path.join(__dirname, "../Js")));
 
-app.use(cors());
+app.use(cors({ origin: "*" }));
 app.use(express.json());
 
-app.use(cors({ origin: "*" })); //Futuramente, adicionar a URL, quando sair do desenvolvimento local;
-app.use(express.json());
-
+// Serve para o funcionamento da IA Flora, que responde às mensagens dos usuários com empatia e acolhimento, sem fornecer diagnósticos médicos ou prescrever medicamentos. 
 const INSTRUCAO_FLORA = `
   Você é a Flora, assistente virtual da plataforma Aflorar.
   
@@ -38,10 +43,8 @@ const INSTRUCAO_FLORA = `
 
 app.post("/api/flora", async (req, res) => {
   const { mensagem } = req.body;
-
-  if (!mensagem) {
+  if (!mensagem)
     return res.status(400).json({ erro: "Mensagem não fornecida." });
-  }
 
   try {
     const response = await fetch(
@@ -57,9 +60,7 @@ app.post("/api/flora", async (req, res) => {
     );
 
     const data = await response.json();
-    console.log("Resposta do Gemini:", JSON.stringify(data, null, 2));
     const resposta = data.candidates?.[0]?.content?.parts?.[0]?.text;
-
     if (!resposta) throw new Error("Resposta inválida da API");
 
     res.json({ resposta });
@@ -67,6 +68,40 @@ app.post("/api/flora", async (req, res) => {
     console.error("Erro:", error);
     res.status(500).json({ erro: "Erro ao processar sua mensagem." });
   }
+});
+
+// Endpoints de autenticação de usuários com Supabase
+app.post("/api/cadastro", async (req, res) => {
+  const { nome, email, senha } = req.body;
+  if (!nome || !email || !senha)
+    return res.status(400).json({ erro: "Preencha todos os campos." });
+
+  const { data, error } = await supabase.auth.signUp({
+    email,
+    password: senha,
+    options: { data: { nome } },
+  });
+
+  if (error) return res.status(400).json({ erro: error.message });
+  res.json({ mensagem: "Cadastro realizado com sucesso!", usuario: data.user });
+});
+
+app.post("/api/login", async (req, res) => {
+  const { email, senha } = req.body;
+  if (!email || !senha)
+    return res.status(400).json({ erro: "Preencha todos os campos." });
+
+  const { data, error } = await supabase.auth.signInWithPassword({
+    email,
+    password: senha,
+  });
+
+  if (error) return res.status(400).json({ erro: "Email ou senha inválidos." });
+  res.json({
+    mensagem: "Login realizado com sucesso!",
+    usuario: data.user,
+    token: data.session.access_token,
+  });
 });
 
 app.listen(process.env.PORT || 3000, () => {

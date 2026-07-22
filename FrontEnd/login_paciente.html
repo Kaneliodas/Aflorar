@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <title>Login - Alforar</title>
+  <title>Login - Aflorar</title>
   <link rel="stylesheet" href="./Css/login.css">
   <link rel="stylesheet" href="./Css/global.css">
 </head>
@@ -15,7 +15,7 @@
   </div>
 
   <header>
-    <h1 class="logo">Alforar</h1>
+    <h1 class="logo">Aflorar</h1>
     <nav>
       <a href="#">Sobre</a>
       <a href="#">Contato</a>
@@ -26,10 +26,11 @@
     <div class="login-card">
       <h2>Bem-vindo(a) de volta</h2>
 
-      <form>
+      <!-- ✅ Adicionado id no form e ids nos inputs -->
+      <form id="formLogin">
         <label>E-mail</label>
         <div class="input-group">
-          <input type="email" placeholder="exemplo@email.com">
+          <input type="email" id="email" placeholder="exemplo@email.com">
         </div>
 
         <label>Senha</label>
@@ -40,24 +41,28 @@
 
         <a href="#" class="forgot">Esqueceu a senha?</a>
 
-       <a href="./inicio.html" class="btn-primary">Entrar</a>
-        
+        <!-- ✅ Virou button para o JS capturar -->
+        <button type="submit" class="btn-primary">Entrar</button>
+
+        <!-- ✅ Mensagem de erro -->
+        <p id="mensagemErro" style="color:red; display:none;"></p>
+
         <div class="divider">ou</div>
 
-        <button class="btn-google">
+        <button type="button" class="btn-google">
           <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/google/google-original.svg"/>
           Entrar com o Google
         </button>
 
         <p class="register">
-          Ainda não tem uma conta? <a href="#">Registre-se</a>
+          Ainda não tem uma conta? <a href="./cadastro.html">Registre-se</a>
         </p>
       </form>
     </div>
   </main>
 
   <footer>
-    © 2025 Alforar. Todos os direitos reservados.
+    © 2025 Aflorar. Todos os direitos reservados.
   </footer>
 
   <script src="./Js/login.js"></script>
