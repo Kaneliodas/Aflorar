@@ -93,14 +93,14 @@ function toggleAjuda() {
 
 // Ir para a tela do quiz
 function abrirQuiz() {
-    window.location.href = "../FrontEnd/quiz.html";
+    window.location.href = "./quiz.html";
 }
 
 const btnChat = document.getElementById("btnChat");
 
 // Ir para a tela do chat
 btnChat.addEventListener("click", () => {
-    window.location.href = "chat.html";
+    window.location.href = "./chat.html";
 });
 
 // criando um banco de emoções para o card humor atual
