@@ -3,10 +3,47 @@ import cors from "cors";
 import dotenv from "dotenv";
 import fetch from "node-fetch";
 import path from "path";
+import fetch from "node-fetch";
+import db from "./Config/Database.js";
 import { fileURLToPath } from "url";
 import { createClient } from "@supabase/supabase-js"; // ← import só uma vez no topo
 
 dotenv.config();
+
+const app = express();
+
+app.use(cors({ origin: "*" }));
+app.use(express.json());
+
+app.post("/login", (req, res) => {
+
+    const { email, senha } = req.body;
+
+    const sql =
+      "SELECT * FROM usuarios WHERE email = ? AND senha = ?";
+
+    db.query(sql, [email, senha], (err, result) => {
+
+        if(err){
+            return res.status(500).json({
+                sucesso:false,
+                erro:"Erro no banco"
+            });
+        }
+
+        if(result.length > 0){
+            return res.json({
+                sucesso:true
+            });
+        }
+
+        return res.json({
+            sucesso:false
+        });
+
+    });
+
+});
 
 const app = express();
 const __filename = fileURLToPath(import.meta.url);

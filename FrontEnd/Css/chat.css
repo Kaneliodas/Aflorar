@@ -1,5 +1,3 @@
-
-
 /* BODY */
 body {
   background: #f5f3f1;
@@ -8,7 +6,6 @@ body {
   flex-direction: column;
   min-height: 100vh;
 }
-
 
 /* MAIN */
 .chat-container {
@@ -105,4 +102,3 @@ body {
 .chat-input button:hover {
   transform: scale(1.1);
 }
-
