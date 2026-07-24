@@ -25,7 +25,7 @@ app.use("/Js", express.static(path.join(__dirname, "../Js")));
 app.use(cors({ origin: "*" }));
 app.use(express.json());
 
-// Serve para o funcionamento da IA Flora, que responde às mensagens dos usuários com empatia e acolhimento, sem fornecer diagnósticos médicos ou prescrever medicamentos. 
+// Serve para o funcionamento da IA Flora, que responde às mensagens dos usuários com empatia e acolhimento, sem fornecer diagnósticos médicos ou prescrever medicamentos.
 const INSTRUCAO_FLORA = `
   Você é a Flora, assistente virtual da plataforma Aflorar.
   
