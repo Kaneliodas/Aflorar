@@ -9,8 +9,6 @@ import { createClient } from "@supabase/supabase-js"; // ← import só uma vez 
 
 dotenv.config();
 
-const app = express();
-
 app.use(cors({ origin: "*" }));
 app.use(express.json());
 
