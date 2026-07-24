@@ -1,46 +1,12 @@
 import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
-import path from "path";
 import fetch from "node-fetch";
-import db from "./Config/Database.js";
+import path from "path";
 import { fileURLToPath } from "url";
-import { createClient } from "@supabase/supabase-js"; // ← import só uma vez no topo
+import { createClient } from "@supabase/supabase-js";
 
 dotenv.config();
-
-app.use(cors({ origin: "*" }));
-app.use(express.json());
-
-app.post("/login", (req, res) => {
-
-    const { email, senha } = req.body;
-
-    const sql =
-      "SELECT * FROM usuarios WHERE email = ? AND senha = ?";
-
-    db.query(sql, [email, senha], (err, result) => {
-
-        if(err){
-            return res.status(500).json({
-                sucesso:false,
-                erro:"Erro no banco"
-            });
-        }
-
-        if(result.length > 0){
-            return res.json({
-                sucesso:true
-            });
-        }
-
-        return res.json({
-            sucesso:false
-        });
-
-    });
-
-});
 
 const app = express();
 const __filename = fileURLToPath(import.meta.url);
@@ -51,15 +17,12 @@ const supabase = createClient(
   process.env.SUPABASE_KEY,
 );
 
-// Serve os arquivos do frontend
 app.use(express.static(path.join(__dirname, "../FrontEnd")));
 app.use("/Css", express.static(path.join(__dirname, "../Css")));
 app.use("/Js", express.static(path.join(__dirname, "../Js")));
-
 app.use(cors({ origin: "*" }));
 app.use(express.json());
 
-// Serve para o funcionamento da IA Flora, que responde às mensagens dos usuários com empatia e acolhimento, sem fornecer diagnósticos médicos ou prescrever medicamentos.
 const INSTRUCAO_FLORA = `
   Você é a Flora, assistente virtual da plataforma Aflorar.
   
@@ -104,7 +67,6 @@ app.post("/api/flora", async (req, res) => {
   }
 });
 
-// Endpoints de autenticação de usuários com Supabase
 app.post("/api/cadastro", async (req, res) => {
   const { nome, email, senha } = req.body;
   if (!nome || !email || !senha)
